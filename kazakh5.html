@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Будущее Казахстана</title>
+<meta name="claude:search" content="Интерактивный сайт для классного часа о будущем Казахстана. Ученики крутят машину времени от 2026 до 2050 года и смотрят, как растёт город в степи, проходят тест о профессии будущего, крутят колесо вопросов, оставляют послания в капсуле времени, играют в «Правда или миф», строят город мечты, берут интервью у робота из будущего, вешают желания на дерево и получают грамоту строителя будущего. Яркая сине-золотая иллюстрированная страница с казахским орнаментом.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#061a24);--ink:light-dark(#08303f,#e8f7fb);--soft:light-dark(#4a6a75,#a7c6cf);
+--sky:#00afca;--deep:light-dark(#00708a,#0b3a4a);--gold:#fec50c;--red:#e8483b;--card:light-dark(#eaf8fb,#0c2a37);--line:light-dark(#c7e9f0,#1b4556)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,Manrope,sans-serif;line-height:1.08;margin:0 0 .5em;font-weight:700}
+h1{font-size:clamp(34px,6vw,58px)}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+section{padding:72px 0}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:44px;border-radius:999px;border:0;padding:10px 22px;font-weight:800;background:var(--gold);color:#08303f}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ghost{background:transparent;border:2px solid currentColor;color:inherit}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:var(--sky);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-family:Unbounded;font-size:16px;white-space:nowrap}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;margin-left:auto;scrollbar-width:none}
+nav a{color:#fff;text-decoration:none;padding:8px 12px;border-radius:999px;white-space:nowrap;font-weight:600;font-size:15px;flex:none}
+nav a:hover{background:rgba(255,255,255,.2)}
+
+/* ornament strip */
+.orn{height:28px;background:var(--gold) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='28'%3E%3Cpath d='M28 24c-6 0-9-5-9-9s3-7 6-7 4 3 3 5-3 2-3 0M28 24c6 0 9-5 9-9s-3-7-6-7-4 3-3 5 3 2 3 0M0 14h12M44 14h12' fill='none' stroke='%2300708a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center}
+
+/* hero */
+.hero{background:var(--sky);color:#fff;padding:0;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px;align-items:center;padding-top:48px;padding-bottom:48px}
+.hero p{font-size:19px;opacity:.95}
+.kicker{display:inline-block;background:var(--gold);color:#08303f;font-weight:800;padding:4px 14px;border-radius:999px;margin-bottom:18px;font-size:15px}
+.scene{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,40,60,.6);background:#033}
+.scene svg{display:block;width:100%;height:auto}
+.tm{margin-top:18px}
+.tm label{display:flex;justify-content:space-between;font-weight:800}
+.year{font-family:Unbounded;font-size:clamp(40px,7vw,72px);line-height:1;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:44px}
+.cap{min-height:3.2em;font-weight:600}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}}
+
+/* directions */
+.dirs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px;margin-top:30px}
+.dir{background:var(--card);border-radius:22px;padding:24px;cursor:pointer;transition:transform .25s;border:2px solid transparent;text-align:left;color:inherit;font-weight:400;display:block;min-height:auto}
+.dir:hover{transform:translateY(-4px);border-color:var(--sky)}
+.dir svg{width:56px;height:56px;margin-bottom:12px}
+.dir .more{display:none;margin-top:10px;color:var(--soft)}
+.dir[aria-expanded=true] .more{display:block}
+.dir[aria-expanded=true]{border-color:var(--gold)}
+.dir .t{font-family:Unbounded;font-size:18px;font-weight:700;display:block;margin-bottom:6px}
+
+/* facts */
+.facts{background:var(--deep);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:28px;margin-top:24px}
+.num b{display:block;font-family:Unbounded;font-size:clamp(40px,5vw,60px);color:var(--gold);line-height:1}
+.num span{opacity:.9}
+.steps{margin-top:44px;display:grid;gap:10px}
+.step{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;align-items:center}
+.step i{font-style:normal;font-family:Unbounded;color:var(--gold)}
+.bar{background:rgba(255,255,255,.12);border-radius:12px;overflow:hidden}
+.bar div{background:var(--sky);padding:10px 14px;border-radius:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* quiz */
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.quiz{grid-template-columns:1fr}}
+.qbox{background:var(--card);border-radius:28px;padding:28px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);text-align:left;border-radius:16px;font-weight:600}
+.opts button:hover{border-color:var(--sky)}
+.prog{height:8px;background:var(--line);border-radius:8px;margin-bottom:18px}
+.prog div{height:100%;background:var(--sky);border-radius:8px;transition:width .3s}
+.res{background:var(--gold);color:#08303f;border-radius:28px;padding:28px}
+.res h3{font-size:26px}
+
+/* wheel */
+.wheelsec{background:var(--gold);color:#08303f}
+.wheelgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+@media(max-width:860px){.wheelgrid{grid-template-columns:1fr}}
+.wheel{position:relative;max-width:420px;margin:0 auto;width:100%}
+.wheel svg{width:100%;height:auto;transition:transform 4s cubic-bezier(.17,.67,.2,1)}
+.wheel:after{content:"";position:absolute;top:-6px;left:50%;transform:translateX(-50%);border:16px solid transparent;border-top:28px solid var(--red)}
+.qout{font-family:Unbounded;font-size:clamp(20px,2.6vw,28px);line-height:1.25;min-height:4em;margin:18px 0}
+.wheelsec button{background:#08303f;color:#fff}
+
+/* capsule */
+.capgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px}
+@media(max-width:860px){.capgrid{grid-template-columns:1fr}}
+form{display:grid;gap:12px;background:var(--card);padding:26px;border-radius:28px}
+input[type=text],textarea{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:130px;resize:vertical}
+.msgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:14px;align-content:start}
+.msg{background:var(--sky);color:#fff;border-radius:20px;padding:18px;position:relative}
+.msg small{display:block;opacity:.85;margin-top:8px}
+.msg.sealed{background:var(--deep)}
+.msg button{position:absolute;top:8px;right:8px;min-height:32px;padding:2px 10px;background:rgba(255,255,255,.2);color:#fff;font-size:13px}
+.note{font-size:14px;color:var(--soft)}
+
+/* myth */
+.myth{background:var(--deep);color:#fff}
+.mcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:16px;margin-top:26px}
+.mc{background:rgba(255,255,255,.08);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.mc p{margin:0;font-weight:600;font-size:18px}
+.mc .row{display:flex;gap:8px;margin-top:auto}
+.mc .row button{flex:1;padding:8px}
+.mc .row .ghost{color:#fff}
+.mc .ans{display:none;font-size:15px;opacity:.95}
+.mc.done .ans{display:block}.mc.done .row{display:none}
+.mc.ok{background:#1e7d4a}.mc.bad{background:#a8352b}
+.score{font-family:Unbounded;color:var(--gold);font-size:22px}
+
+/* builder */
+.bgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:30px;align-items:start;margin-top:24px}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;background:#d9b968;padding:10px;border-radius:24px}
+.tile{aspect-ratio:1;border-radius:10px;background:#e8cf8a;border:0;padding:0;min-height:0;display:grid;place-items:center}
+.tile:hover{background:#f3dfa6}
+.tile svg{width:80%;height:80%}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tools button{background:var(--card);color:var(--ink);border:2px solid var(--line);font-weight:600;padding:8px 14px;display:flex;align-items:center;gap:6px}
+.tools button svg{width:24px;height:24px}
+.tools button[aria-pressed=true]{border-color:var(--sky);background:var(--sky);color:#fff}
+.meter{margin-bottom:14px}
+.meter span{display:flex;justify-content:space-between;font-weight:700;font-size:15px}
+.meter .track{height:14px;border-radius:8px;background:var(--line);overflow:hidden}
+.meter .track div{height:100%;border-radius:8px;transition:width .4s}
+.verdict{background:var(--card);border-radius:20px;padding:18px;font-weight:600}
+
+/* alem chat */
+.alem{background:var(--sky);color:#fff}
+.chatgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:36px;align-items:center}
+@media(max-width:860px){.chatgrid{grid-template-columns:1fr}}
+.robot svg{width:100%;max-width:300px;display:block;margin:0 auto}
+.chat{background:rgba(0,40,60,.25);border-radius:28px;padding:20px;display:flex;flex-direction:column;gap:10px;min-height:340px}
+.b{max-width:85%;padding:12px 16px;border-radius:20px;animation:pop .35s}
+.b.me{align-self:flex-end;background:var(--gold);color:#08303f;border-bottom-right-radius:6px;font-weight:600}
+.b.ai{align-self:flex-start;background:#fff;color:#08303f;border-bottom-left-radius:6px}
+.qbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.qbtns button{background:#fff;color:#00708a;font-size:15px;padding:8px 16px}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+
+/* tree */
+.treegrid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:36px;align-items:center}
+@media(max-width:860px){.treegrid{grid-template-columns:1fr}}
+.treebox svg{width:100%;height:auto;display:block}
+.treebox text{font-family:Manrope;font-weight:700}
+.leaf{cursor:pointer;transition:transform .2s;transform-box:fill-box;transform-origin:center}
+.leaf:hover{transform:scale(1.15)}
+.wishout{background:var(--card);border-radius:20px;padding:18px;min-height:80px;margin-top:14px;font-weight:600}
+
+/* pledge */
+.pledge{background:var(--gold);color:#08303f}
+.plgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start}
+@media(max-width:860px){.plgrid{grid-template-columns:1fr}}
+.pl{display:grid;gap:10px;margin:18px 0}
+.pl label{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.55);padding:12px 16px;border-radius:16px;font-weight:600;cursor:pointer;min-height:44px}
+.pl input{width:22px;height:22px;accent-color:#00708a;flex:none}
+.pledge input[type=text]{background:#fff;color:#08303f;border-color:#08303f}
+.cert{background:#fff;color:#08303f;border-radius:24px;padding:32px;text-align:center;border:10px solid #00afca;outline:3px dashed #fec50c;outline-offset:-22px;opacity:.35;transition:opacity .5s,transform .5s}
+.cert.on{opacity:1;transform:rotate(-1.5deg)}
+.cert h3{font-size:clamp(20px,3vw,28px);color:#00708a}
+.cert .nm{font-family:Unbounded;font-size:clamp(26px,4vw,40px);border-bottom:3px solid #fec50c;display:inline-block;padding:0 12px;margin:10px 0 16px;min-width:60%}
+.cert svg{width:90px;height:90px}
+
+footer{background:var(--sky);color:#fff;padding:40px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer b{font-family:Unbounded}
+
+.fade{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.fade.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.fade{opacity:1;transform:none}}
+@keyframes fly{from{transform:translateX(-80px)}to{transform:translateX(700px)}}
+@keyframes blink{50%{opacity:.2}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>KZ · 2050</b><div class="scroll">
+<a href="#time">Машина времени</a><a href="#dirs">Направления</a><a href="#facts">Цифры</a><a href="#quiz">Профессия</a><a href="#wheel">Обсуждение</a><a href="#capsule">Капсула</a><a href="#myth">Правда или миф</a><a href="#build">Город мечты</a><a href="#alem">Интервью</a><a href="#tree">Дерево</a><a href="#pledge">Клятва</a>
+</div></div></nav>
+
+<header class="hero" id="time"><div class="wrap">
+<div>
+<span class="kicker">Классный час</span>
+<h1>Будущее Казахстана начинается в нашем классе</h1>
+<p>Сдвинь ползунок и отправься в путешествие во времени: посмотри, как степь превращается в умный зелёный город — тот, который построит именно наше поколение.</p>
+<div class="tm">
+<label for="yr"><span>Машина времени</span><span id="yrTxt" class="year">2026</span></label>
+<input type="range" id="yr" min="2026" max="2050" value="2026" step="1" aria-label="Год">
+<p class="cap" id="capTxt"></p>
+</div>
+</div>
+<div class="scene"><svg id="scene" viewBox="0 0 640 460" role="img" aria-label="Город в степи меняется с годами"></svg></div>
+</div><div class="orn"></div></header>
+
+<section id="dirs"><div class="wrap fade">
+<h2>Семь дорог в будущее</h2>
+<p>Нажми на карточку, чтобы узнать, что это значит для тебя уже сегодня.</p>
+<div class="dirs" id="dirList"></div>
+</div></section>
+
+<section class="facts" id="facts"><div class="wrap fade">
+<h2>Страна, которую мы получаем в наследство</h2>
+<div class="nums">
+<div class="num"><b>9-я</b><span>по площади страна мира — 2,7 млн км²</span></div>
+<div class="num"><b>20+ млн</b><span>жителей: население перешагнуло 20 миллионов в 2024 году</span></div>
+<div class="num"><b>130+</b><span>народов и этносов живут в Казахстане</span></div>
+<div class="num"><b>1955</b><span>год основания Байконура — первой стартовой площадки в космос</span></div>
+</div>
+<h3 style="margin-top:44px">Путь: от независимости к 2050 году</h3>
+<div class="steps" id="steps"></div>
+</div></section>
+
+<section id="quiz"><div class="wrap quiz fade">
+<div>
+<h2>Кем ты будешь в Казахстане 2050?</h2>
+<p>Ответь на четыре вопроса — и узнай профессию будущего, которая подходит тебе больше всего. Некоторых из этих профессий сегодня ещё не существует.</p>
+<div id="resBox"></div>
+</div>
+<div class="qbox" id="qbox"></div>
+</div></section>
+
+<section class="wheelsec" id="wheel"><div class="wrap wheelgrid fade">
+<div class="wheel"><svg id="wsvg" viewBox="-110 -110 220 220" aria-hidden="true"></svg></div>
+<div>
+<h2>Колесо обсуждения</h2>
+<p>Крутим колесо — и весь класс отвечает на выпавший вопрос. Мнений может быть много, правильного ответа нет.</p>
+<p class="qout" id="qout" aria-live="polite">Нажми «Крутить», чтобы получить первый вопрос.</p>
+<button id="spin">Крутить колесо</button>
+</div>
+</div></section>
+
+<section id="capsule"><div class="wrap fade">
+<h2>Капсула времени 2036</h2>
+<p>Напиши послание себе через десять лет: о чём мечтаешь, каким видишь Казахстан, что пообещаешь себе сегодня.</p>
+<div class="capgrid">
+<form id="cform">
+<input type="text" id="cname" placeholder="Твоё имя" maxlength="40" required aria-label="Имя">
+<textarea id="ctext" placeholder="Дорогой я из 2036 года…" maxlength="400" required aria-label="Послание"></textarea>
+<button type="submit">Запечатать в капсулу</button>
+<span class="note">Послания хранятся только в этом браузере — удобно, если весь класс пишет за одним компьютером у доски.</span>
+</form>
+<div class="msgs" id="msgs"></div>
+</div>
+</div></section>
+
+<section class="myth" id="myth"><div class="wrap fade">
+<h2>Правда или миф?</h2>
+<p>Проверь себя: что из этого правда о Казахстане и о будущем? Класс голосует руками, потом открываем ответ. <span class="score" id="mscore"></span></p>
+<div class="mcards" id="mcards"></div>
+</div></section>
+
+<section id="build"><div class="wrap fade">
+<h2>Построй город мечты</h2>
+<p>Выбери постройку и нажимай на клетки степи. Следи за шкалами: городу нужны и энергия, и чистый воздух, и счастье жителей. Сумеешь ли поднять всё до максимума?</p>
+<div class="bgrid">
+<div><div class="tools" id="tools"></div><div class="map" id="map"></div></div>
+<div><div id="meters"></div><div class="verdict" id="verdict"></div><p style="margin-top:14px"><button class="ghost" id="clearMap">Очистить степь</button></p></div>
+</div>
+</div></section>
+
+<section class="alem" id="alem"><div class="wrap chatgrid fade">
+<div class="robot"><svg viewBox="0 0 200 220" aria-hidden="true">
+<line x1="100" y1="10" x2="100" y2="36" stroke="#fff" stroke-width="5"/><circle cx="100" cy="10" r="9" fill="#fec50c"><animate attributeName="opacity" values="1;.3;1" dur="1.6s" repeatCount="indefinite"/></circle>
+<rect x="40" y="36" width="120" height="92" rx="34" fill="#fff"/><rect x="56" y="56" width="88" height="50" rx="22" fill="#08303f"/>
+<circle cx="80" cy="80" r="9" fill="#00e5ff"><animate attributeName="r" values="9;2;9" dur="4s" keyTimes="0;.05;.1" repeatCount="indefinite"/></circle><circle cx="120" cy="80" r="9" fill="#00e5ff"><animate attributeName="r" values="9;2;9" dur="4s" keyTimes="0;.05;.1" repeatCount="indefinite"/></circle>
+<path d="M86 96q14 8 28 0" stroke="#fec50c" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="56" y="134" width="88" height="70" rx="22" fill="#fff"/><path d="M80 158c0-8 6-12 10-12s5 4 3 6M120 158c0-8-6-12-10-12s-5 4-3 6M80 158q20 20 40 0" stroke="#00afca" stroke-width="4" fill="none" stroke-linecap="round"/>
+<rect x="24" y="140" width="24" height="54" rx="12" fill="#fec50c"/><rect x="152" y="140" width="24" height="54" rx="12" fill="#fec50c"/>
+</svg></div>
+<div>
+<h2>Интервью с гостем из 2050 года</h2>
+<p>Знакомьтесь: Алем — школьный ИИ-помощник из будущего. Задавайте ему вопросы кнопками ниже. Все его ответы — фантазия, а не прогноз.</p>
+<div class="chat" id="chat" aria-live="polite"></div>
+<div class="qbtns" id="qbtns"></div>
+</div>
+</div></section>
+
+<section id="tree"><div class="wrap treegrid fade">
+<div class="treebox"><svg id="tsvg" viewBox="0 0 500 440" role="img" aria-label="Дерево желаний класса"></svg></div>
+<div>
+<h2>Дерево желаний класса</h2>
+<p>Каждый ученик вешает листок с желанием для Казахстана. Нажми на листок на дереве — и прочитаешь, что написал одноклассник.</p>
+<form id="tform">
+<input type="text" id="twish" maxlength="80" placeholder="Я желаю Казахстану…" required aria-label="Желание">
+<button type="submit">Повесить листок</button>
+</form>
+<div class="wishout" id="wishout">Нажми на любой листок.</div>
+</div>
+</div></section>
+
+<section class="pledge" id="pledge"><div class="wrap plgrid fade">
+<div>
+<h2>Клятва строителя будущего</h2>
+<p>Будущее не наступает само — его строят каждый день. Отметь обещания, которые ты готов выполнять, и получи грамоту.</p>
+<input type="text" id="pname" maxlength="40" placeholder="Впиши своё имя" aria-label="Имя для грамоты">
+<div class="pl" id="pl"></div>
+</div>
+<div class="cert" id="cert">
+<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="30" fill="#fec50c"/><g id="rays"></g><path d="M22 52c12-6 30-8 56-2-16 0-30 4-40 10" fill="#00708a"/></svg>
+<h3>Грамота</h3>
+<p style="margin:0 auto">Настоящим подтверждается, что</p>
+<div class="nm" id="cname2">…</div>
+<p style="margin:0 auto 10px">принял(а) клятву строителя будущего и обещает делать Казахстан лучше каждый день.</p>
+<b id="cstat">Отметь все обещания, чтобы грамота засияла</b>
+</div>
+</div></section>
+
+<div class="orn"></div>
+<footer><div class="wrap"><b>Мен — Қазақстанның болашағымын!</b><span>Я — будущее Казахстана · классный час 2026</span><a href="#time" style="color:#fff">В начало пути</a></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NS='http://www.w3.org/2000/svg';
+
+/* ===== Машина времени ===== */
+const caps=[
+[2026,'Сегодня: степь, первые солнечные станции и наш класс с большими мечтами.'],
+[2030,'2030: ветряки и солнечные поля дают всё больше чистой энергии.'],
+[2035,'2035: вырастают «умные» районы, первые дроны доставляют посылки.'],
+[2040,'2040: зелёный пояс вокруг города, беспилотный транспорт, IT-хаб Центральной Азии.'],
+[2045,'2045: летающие такси и ракеты нового поколения стартуют из степи.'],
+[2050,'2050: Казахстан среди 30 самых развитых стран мира — такую цель ставит стратегия «Казахстан-2050».']];
+const sc=$('#scene');
+const bld=[[40,60,90],[105,48,150],[160,40,110],[208,56,200],[275,36,130],[318,44,260],[372,52,170],[432,40,220],[480,56,140],[545,48,190]];
+function lerp(a,b,t){return a+(b-a)*t}
+function mix(c1,c2,t){const p=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));const a=p(c1),b=p(c2);return '#'+a.map((v,i)=>Math.round(lerp(v,b[i],t)).toString(16).padStart(2,'0')).join('')}
+function draw(y){
+const t=(y-2026)/24;
+const skyTop=mix('#00afca','#1b2a6b',t*.6),skyBot=mix('#bff0f7','#ffb36b',t*.7);
+let s=`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${skyTop}"/><stop offset="1" stop-color="${skyBot}"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fbff"/><stop offset="1" stop-color="#5fd0e3"/></linearGradient></defs>
+<rect width="640" height="460" fill="url(#sk)"/>
+<g transform="translate(470 ${lerp(110,150,t)})"><circle r="46" fill="#fec50c"/>${Array.from({length:32},(_,i)=>`<line x1="0" y1="-56" x2="0" y2="-74" stroke="#fec50c" stroke-width="5" stroke-linecap="round" transform="rotate(${i*11.25})"/>`).join('')}</g>
+<path d="M300 60c40-14 80-8 110 6-34-4-60 2-82 14l-18-4c-20 8-34 6-46 2 14-4 24-12 36-18z" fill="#fec50c" opacity=".95" transform="translate(${lerp(-200,40,t)} 0)"/>
+<path d="M0 330 Q120 290 240 320 T480 310 T640 320 V460 H0z" fill="${mix('#e0c27a','#7fcf8a',Math.min(1,t*1.4))}"/>`;
+// солнечные панели
+const panels=Math.round(lerp(2,9,t));
+for(let i=0;i<panels;i++)s+=`<g transform="translate(${20+i*30} 400)"><path d="M0 0h24l-6-14H-6z" fill="#0b3a6a" stroke="#9fe6f2"/><line x1="9" y1="0" x2="9" y2="10" stroke="#4a6a75" stroke-width="2"/></g>`;
+// ветряки
+const wind=t>.12?Math.min(4,Math.ceil((t-.12)*6)):0;
+for(let i=0;i<wind;i++){const x=560-i*45+ (i%2)*8;s+=`<g transform="translate(${x} ${300-(i%2)*10})"><line y2="80" stroke="#fff" stroke-width="4"/><g><animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="${3+i}s" repeatCount="indefinite"/>${[0,120,240].map(r=>`<path d="M0 0 L-3 -32 L3 -32z" fill="#fff" transform="rotate(${r})"/>`).join('')}</g><circle r="4" fill="#fec50c"/></g>`}
+// здания
+bld.forEach(([x,w,h],i)=>{const grow=Math.max(0,Math.min(1,t*1.6-i*.06+.15));const H=h*grow;if(H<4)return;const top=340-H;
+s+=`<rect x="${x}" y="${top}" width="${w}" height="${H}" rx="${i%3?4:w/4}" fill="url(#gl)" stroke="#00708a" stroke-width="2"/>`;
+for(let r=top+14;r<330;r+=18)s+=`<rect x="${x+8}" y="${r}" width="${w-16}" height="6" rx="3" fill="${t>.6?'#fec50c':'#00708a'}" opacity="${t>.6?.8:.35}"/>`;
+if(i%4==1&&grow>.9&&t>.5)s+=`<rect x="${x}" y="${top-8}" width="${w}" height="8" rx="4" fill="#5fbf6a"/>`});
+// башня-символ: шар на стволе
+const tw=Math.min(1,t*1.3+.4);
+s+=`<g transform="translate(250 340)"><path d="M-6 0 L-2 ${-170*tw} L2 ${-170*tw} L6 0z" fill="#fff" stroke="#00708a" stroke-width="2"/><circle cy="${-184*tw}" r="16" fill="#fec50c" stroke="#fff" stroke-width="3"/></g>`;
+// деревья
+const trees=Math.round(lerp(1,14,t));
+for(let i=0;i<trees;i++){const x=12+i*45;s+=`<g transform="translate(${x} ${365+(i%2)*14})"><rect x="-2" y="0" width="4" height="14" fill="#6b4b2a"/><circle cy="-6" r="${10+(i%3)*3}" fill="#3fa35a"/></g>`}
+// дорога и транспорт
+s+=`<rect y="348" width="640" height="14" fill="#33505a"/><line x1="0" y1="355" x2="640" y2="355" stroke="#fec50c" stroke-dasharray="14 12" stroke-width="2"/>`;
+if(t>.25)s+=`<g style="animation:fly 7s linear infinite"><rect x="0" y="343" width="46" height="12" rx="6" fill="#e8483b"/><rect x="8" y="337" width="26" height="8" rx="4" fill="#bff0f7"/></g>`;
+if(t>.4)for(let i=0;i<Math.round((t-.4)*10);i++)s+=`<g transform="translate(${60+i*95} ${150+(i%3)*30})" style="animation:blink ${1+i*.3}s infinite"><rect x="-10" y="-3" width="20" height="6" rx="3" fill="#08303f"/><line x1="-14" y1="-6" x2="-4" y2="-6" stroke="#08303f" stroke-width="2"/><line x1="4" y1="-6" x2="14" y2="-6" stroke="#08303f" stroke-width="2"/><rect x="-4" y="3" width="8" height="7" fill="#fec50c"/></g>`;
+if(t>.75)s+=`<g transform="translate(${lerp(120,90,t)} ${lerp(300,120,(t-.75)*4)})"><path d="M0 -40 L10 -18 L10 18 L-10 18 L-10 -18z" fill="#fff" stroke="#00708a" stroke-width="2"/><path d="M-10 18 L-18 30 L-10 26z M10 18 L18 30 L10 26z" fill="#e8483b"/><path d="M-6 20 Q0 ${50+t*10} 6 20" fill="#fec50c"/></g>`;
+s+=`<text x="20" y="40" font-family="Unbounded" font-size="26" fill="#fff" font-weight="700">${y}</text>`;
+sc.innerHTML=s;
+$('#yrTxt').textContent=y;
+let c=caps[0][1];for(const [k,v] of caps)if(y>=k)c=v;$('#capTxt').textContent=c;
+}
+$('#yr').addEventListener('input',e=>draw(+e.target.value));
+draw(2026);
+
+/* ===== Направления ===== */
+const ic={
+it:'<rect x="8" y="12" width="48" height="32" rx="4" fill="#00afca"/><path d="M22 24l-6 4 6 4M42 24l6 4-6 4M35 20l-6 16" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/><rect x="20" y="48" width="24" height="4" rx="2" fill="#08303f"/>',
+eco:'<circle cx="32" cy="32" r="24" fill="#3fa35a"/><path d="M20 40c0-14 10-20 24-20-2 14-8 22-22 22" fill="#fff"/>',
+space:'<path d="M32 6l10 18v22H22V24z" fill="#fff" stroke="#00708a" stroke-width="3"/><circle cx="32" cy="26" r="5" fill="#00afca"/><path d="M26 48h12l-6 12z" fill="#fec50c"/>',
+agro:'<path d="M32 58V20" stroke="#6b8f2a" stroke-width="4"/>'+[0,1,2,3].map(i=>`<ellipse cx="${i%2?40:24}" cy="${22+i*8}" rx="8" ry="4" fill="#fec50c" transform="rotate(${i%2?-30:30} ${i%2?40:24} ${22+i*8})"/>`).join(''),
+edu:'<path d="M4 26l28-12 28 12-28 12z" fill="#00afca"/><path d="M16 32v12c8 6 24 6 32 0V32" fill="none" stroke="#08303f" stroke-width="4"/>',
+city:'<rect x="8" y="26" width="14" height="30" fill="#00afca"/><rect x="25" y="10" width="14" height="46" fill="#08303f"/><rect x="42" y="20" width="14" height="36" fill="#fec50c"/>',
+people:'<circle cx="20" cy="22" r="8" fill="#fec50c"/><circle cx="44" cy="22" r="8" fill="#00afca"/><path d="M6 54c2-12 26-12 28 0M30 54c2-12 26-12 28 0" fill="#e8483b"/>'};
+const dirs=[
+['it','Цифровая страна','Госуслуги в смартфоне, ИИ и свои IT-стартапы. Начни с малого: изучи один язык программирования или собери бота для класса.'],
+['eco','Зелёная энергия','Солнце и ветер степи — огромный ресурс. Береги воду, сортируй мусор, посади своё дерево — это вклад в экологию страны уже сейчас.'],
+['space','Космос','Казахстан — космическая страна: отсюда полетел Гагарин. Новые спутники и космические технологии ждут инженеров — нынешних школьников.'],
+['agro','Умное сельское хозяйство','Дроны над полями, датчики влажности и точное земледелие. Казахстанское зерно может кормить полмира — нужны агро-инженеры.'],
+['edu','Образование','Главный капитал страны — знающие люди. Трёхъязычие, чтение и умение учиться всю жизнь важнее любой нефти.'],
+['city','Города будущего','Удобный транспорт, парки, безопасные улицы и умные дома. Каким будет твой двор — зависит и от тебя.'],
+['people','Единство народа','Больше ста народов живут как одна семья. Уважение, взаимопомощь и знание истории — фундамент любого будущего.']];
+$('#dirList').innerHTML=dirs.map(([k,t,m],i)=>`<button class="dir" aria-expanded="false" id="d${i}"><svg viewBox="0 0 64 64" aria-hidden="true">${ic[k]}</svg><span class="t">${t}</span><span class="more">${m}</span></button>`).join('');
+$('#dirList').addEventListener('click',e=>{const b=e.target.closest('.dir');if(b)b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+
+/* ===== Шаги ===== */
+const steps=[['1991','Независимость Казахстана',8],['1997','Астана становится столицей',20],['2012','Принята стратегия «Казахстан-2050»',55],['2026','Мы — ученики, которые учатся сегодня',73],['2035','Мы — студенты и молодые специалисты',85],['2050','Мы строим страну, которая в топ-30',100]];
+$('#steps').innerHTML=steps.map(([y,t,w])=>`<div class="step"><i>${y}</i><div class="bar"><div style="width:${Math.max(w,30)}%">${t}</div></div></div>`).join('');
+
+/* ===== Тест ===== */
+const prof={
+it:['Архитектор искусственного интеллекта','Ты будешь создавать умных помощников для врачей, учителей и фермеров. Подтяни математику и английский — и пробуй программировать уже сейчас.'],
+eco:['Эко-инженер','Ты превратишь степной ветер и солнце в энергию для целых городов и вернёшь жизнь Аральскому морю. Твои предметы: физика, химия, биология.'],
+space:['Космический инженер','Спутники, ракеты и, может быть, полёт на Луну с казахстанским флагом. Физика, математика и смелость — твой стартовый набор.'],
+med:['Врач-биотехнолог','Ты будешь лечить болезни, которые сегодня считаются неизлечимыми, и помогать людям жить дольше. Биология и химия — твои суперсилы.'],
+art:['Креативный режиссёр культуры','Ты расскажешь миру о Казахстане через кино, игры и музыку, соединяя традиции и технологии. Литература, история и смелые идеи.'],
+teach:['Наставник поколений','Ты будешь учить детей 2050 года, а ИИ станет твоим помощником. Самая важная профессия будущего — ведь всё начинается с учителя.']};
+const qs=[
+['Что тебе интереснее всего?',[['Компьютеры и программы','it'],['Природа и животные','eco'],['Звёзды и ракеты','space'],['Как устроен человек','med']]],
+['Свободный вечер. Ты…',[['Снимаю видео или рисую','art'],['Объясняю другу трудную задачу','teach'],['Собираю что-то своими руками','space'],['Играю в стратегию','it']]],
+['Главная проблема мира, которую ты решил бы:',[['Загрязнение планеты','eco'],['Болезни','med'],['Скучная учёба','teach'],['Люди мало знают о Казахстане','art']]],
+['Твой любимый предмет:',[['Математика и информатика','it'],['Биология и химия','med'],['Физика','space'],['Литература и история','art']]]];
+let qi=0,sc2={};
+function renderQ(){
+if(qi>=qs.length){const best=Object.entries(sc2).sort((a,b)=>b[1]-a[1])[0][0];const [n,d]=prof[best];
+$('#resBox').innerHTML=`<div class="res"><span>Твоя профессия в 2050:</span><h3>${n}</h3><p>${d}</p></div>`;
+$('#qbox').innerHTML=`<h3>Готово!</h3><p>Сравни результат с одноклассниками: у кого какая профессия будущего?</p><button id="again">Пройти ещё раз</button>`;return}
+const [q,o]=qs[qi];
+$('#qbox').innerHTML=`<div class="prog"><div style="width:${qi/qs.length*100}%"></div></div><span class="note">Вопрос ${qi+1} из ${qs.length}</span><h3 style="margin-top:8px">${q}</h3><div class="opts">${o.map(([t,k])=>`<button data-k="${k}">${t}</button>`).join('')}</div>`}
+$('#qbox').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.id==='again'){qi=0;sc2={};$('#resBox').innerHTML='';renderQ();return}
+sc2[b.dataset.k]=(sc2[b.dataset.k]||0)+1;qi++;renderQ()});
+renderQ();
+
+/* ===== Колесо ===== */
+const wq=['Каким ты видишь свой город в 2050 году?','Что бы ты изобрёл для Казахстана?','Какую традицию важно сохранить в будущем?','Что ты можешь сделать для страны уже сегодня?','Каким должен быть идеальный школьный урок будущего?','Какую проблему экологии решить первой?','Почему важно знать три языка?','Если бы ты стал акимом на день — что бы изменил?'];
+const cols=['#00afca','#08303f','#fff','#e8483b'];
+const W=$('#wsvg');const n=wq.length;let wh='';
+for(let i=0;i<n;i++){const a0=(i/n)*2*Math.PI-Math.PI/2,a1=((i+1)/n)*2*Math.PI-Math.PI/2;
+wh+=`<path d="M0 0 L${100*Math.cos(a0)} ${100*Math.sin(a0)} A100 100 0 0 1 ${100*Math.cos(a1)} ${100*Math.sin(a1)}z" fill="${cols[i%4]}" stroke="#fec50c" stroke-width="2"/>`;
+const am=(a0+a1)/2;wh+=`<text x="${62*Math.cos(am)}" y="${62*Math.sin(am)}" text-anchor="middle" dominant-baseline="middle" font-family="Unbounded" font-size="20" fill="${i%4==2?'#08303f':'#fff'}">${i+1}</text>`}
+wh+='<circle r="16" fill="#fec50c" stroke="#08303f" stroke-width="3"/>';W.innerHTML=wh;
+let rot=0,busy=false;
+$('#spin').addEventListener('click',()=>{if(busy)return;busy=true;const k=Math.floor(Math.random()*n);
+const target=360-((k+.5)/n)*360;rot+=360*5+((target-rot%360)+360)%360;W.style.transform=`rotate(${rot}deg)`;
+$('#qout').textContent='Крутится…';
+const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+setTimeout(()=>{$('#qout').textContent=`${k+1}. ${wq[k]}`;busy=false},red?50:4100)});
+
+/* ===== Капсула ===== */
+const KEY='kz2050-capsule';
+let list=[];try{list=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function save(){try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){}}
+function renderM(){$('#msgs').innerHTML=list.length?list.map((m,i)=>m.open?`<div class="msg"><b>${esc(m.name)}</b><p style="margin:6px 0 0">${esc(m.text)}</p><small>Запечатано ${esc(m.date)}</small><button data-i="${i}" data-a="del" aria-label="Удалить">×</button></div>`:`<div class="msg sealed"><b>${esc(m.name)}</b><p style="margin:6px 0 0">Послание запечатано до 2036 года</p><small>${esc(m.date)}</small><button data-i="${i}" data-a="open">Открыть</button></div>`).join(''):`<div class="msg sealed"><b>Капсула пока пуста</b><p style="margin:6px 0 0">Стань первым, кто оставит послание в будущее.</p></div>`}
+$('#cform').addEventListener('submit',e=>{e.preventDefault();const d=new Date();
+list.unshift({name:$('#cname').value.trim(),text:$('#ctext').value.trim(),date:d.toLocaleDateString('ru-RU'),open:false});save();renderM();e.target.reset()});
+$('#msgs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;
+if(b.dataset.a==='open')list[i].open=true;else list.splice(i,1);save();renderM()});
+renderM();
+
+/* ===== Правда или миф ===== */
+const myths=[
+['Юрий Гагарин полетел в космос с Байконура, который находится в Казахстане.',1,'Правда! 12 апреля 1961 года «Восток-1» стартовал с Байконура.'],
+['Казахстан — самая большая страна в мире без выхода к Мировому океану.',1,'Правда! Каспий — это огромное озеро, а не океан.'],
+['Дикие яблони, предки многих сортов яблок мира, растут в горах Казахстана.',1,'Правда! Учёные считают яблоню Сиверса из Заилийского Алатау прародительницей домашних яблок. Даже название Алматы связывают с яблоком — «алма».'],
+['В будущем не нужно будет учиться — всё сделает искусственный интеллект.',0,'Миф! ИИ — это инструмент. Чтобы им управлять, создавать новое и принимать решения, знаний понадобится ещё больше.'],
+['Будущее страны решают только взрослые и политики.',0,'Миф! Те, кто сегодня сидит за партой, через 15–20 лет будут врачами, инженерами, учителями и руководителями.'],
+['Астана — одна из самых холодных столиц мира.',1,'Правда! Зимой там бывает ниже −30 °C, а по средней зимней температуре Астана уступает лишь немногим столицам.'],
+['Чтобы изменить что-то к лучшему, нужно сначала вырасти.',0,'Миф! Посадить дерево, помочь соседу, не мусорить и хорошо учиться можно уже сегодня.'],
+['Из Казахстана в космос летали свои космонавты.',1,'Правда! Например, Токтар Аубакиров в 1991 году и Талгат Мусабаев, который побывал в космосе трижды.']];
+let mOk=0,mDone=0;
+$('#mcards').innerHTML=myths.map(([t],i)=>`<div class="mc" id="m${i}"><p>${t}</p><div class="row"><button data-i="${i}" data-v="1">Правда</button><button class="ghost" data-i="${i}" data-v="0">Миф</button></div><div class="ans"></div></div>`).join('');
+$('#mcards').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,c=$('#m'+i),[,v,a]=myths[i];
+const ok=+b.dataset.v===v;c.classList.add('done',ok?'ok':'bad');c.querySelector('.ans').textContent=(ok?'Верно. ':'Не угадал. ')+a;mDone++;if(ok)mOk++;
+$('#mscore').textContent=`Счёт: ${mOk} из ${mDone}`});
+
+/* ===== Город мечты ===== */
+const types={
+home:['Дом','<rect x="6" y="14" width="20" height="14" fill="#fff" stroke="#00708a" stroke-width="2"/><path d="M3 15L16 4l13 11z" fill="#e8483b"/><rect x="13" y="20" width="6" height="8" fill="#00afca"/>',{hap:6,eco:-2,en:-4}],
+school:['Школа','<rect x="4" y="12" width="24" height="16" fill="#fec50c" stroke="#08303f" stroke-width="2"/><path d="M2 13L16 5l14 8z" fill="#00708a"/><rect x="8" y="17" width="4" height="4" fill="#fff"/><rect x="20" y="17" width="4" height="4" fill="#fff"/>',{hap:10,eco:0,en:-5}],
+park:['Парк','<circle cx="10" cy="14" r="7" fill="#3fa35a"/><circle cx="22" cy="12" r="8" fill="#5fbf6a"/><rect x="9" y="19" width="2" height="8" fill="#6b4b2a"/><rect x="21" y="18" width="2" height="9" fill="#6b4b2a"/>',{hap:5,eco:12,en:0}],
+sun:['Солнечная станция','<path d="M4 26h24l-5-12H9z" fill="#0b3a6a" stroke="#9fe6f2"/><line x1="16" y1="14" x2="16" y2="26" stroke="#9fe6f2"/><circle cx="24" cy="7" r="4" fill="#fec50c"/>',{hap:0,eco:2,en:14}],
+wind:['Ветряк','<line x1="16" y1="12" x2="16" y2="30" stroke="#08303f" stroke-width="2"/><path d="M16 12L14 2h4zM16 12l9 5-2 3zM16 12l-9 5 2 3z" fill="#00afca"/>',{hap:0,eco:1,en:11}],
+plant:['Завод','<rect x="4" y="14" width="24" height="14" fill="#8a9aa0"/><rect x="20" y="4" width="5" height="12" fill="#5a6a70"/><circle cx="23" cy="3" r="3" fill="#bbb"/><rect x="8" y="18" width="5" height="5" fill="#fec50c"/>',{hap:4,eco:-12,en:20}],
+hosp:['Больница','<rect x="5" y="8" width="22" height="20" fill="#fff" stroke="#e8483b" stroke-width="2"/><path d="M14 12h4v4h4v4h-4v4h-4v-4h-4v-4h4z" fill="#e8483b"/>',{hap:9,eco:0,en:-4}]};
+const MK='kz2050-city';let city=Array(35).fill('');try{const s=JSON.parse(localStorage.getItem(MK));if(Array.isArray(s)&&s.length===35)city=s}catch(e){}
+let tool='home';
+$('#tools').innerHTML=Object.entries(types).map(([k,[n,s]])=>`<button data-t="${k}" aria-pressed="${k===tool}"><svg viewBox="0 0 32 32" aria-hidden="true">${s}</svg>${n}</button>`).join('')+`<button data-t="" aria-pressed="false">Снести</button>`;
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;tool=b.dataset.t;$('#tools').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function renderCity(){
+$('#map').innerHTML=city.map((k,i)=>`<button class="tile" data-i="${i}" aria-label="${k?types[k][0]:'Пустая клетка'}">${k?`<svg viewBox="0 0 32 32">${types[k][1]}</svg>`:''}</button>`).join('');
+let hap=0,eco=50,en=0;city.forEach(k=>{if(!k)return;const f=types[k][2];hap+=f.hap;eco+=f.eco;en+=f.en});
+const cl=v=>Math.max(0,Math.min(100,v));
+const ms=[['Счастье жителей',cl(hap),'#fec50c'],['Экология',cl(eco),'#3fa35a'],['Энергия',cl(50+en),'#00afca']];
+$('#meters').innerHTML=ms.map(([n,v,c])=>`<div class="meter"><span>${n}<b>${v}%</b></span><div class="track"><div style="width:${v}%;background:${c}"></div></div></div>`).join('');
+const n=city.filter(Boolean).length,[h,e2,g]=ms.map(m=>m[1]);
+let t='Степь ждёт своих строителей. Начни с домов и школы.';
+if(n>0){if(g<30)t='Темно и холодно: городу не хватает энергии. Поставь солнечные станции или ветряки.';
+else if(e2<35)t='Дышать тяжело! Слишком много заводов — посади парки и переходи на чистую энергию.';
+else if(h<40)t='Энергии хватает, но жителям скучно и тесно. Нужны дома, школы и больницы.';
+else if(h>=90&&e2>=80&&g>=80)t='Великолепно! Это настоящий город будущего — зелёный, светлый и счастливый.';
+else t='Неплохо! Город растёт. Попробуй поднять все три шкалы выше 80%.'}
+$('#verdict').textContent=t;try{localStorage.setItem(MK,JSON.stringify(city))}catch(e){}}
+$('#map').addEventListener('click',e=>{const b=e.target.closest('.tile');if(!b)return;city[+b.dataset.i]=tool;renderCity()});
+$('#clearMap').addEventListener('click',()=>{city=Array(35).fill('');renderCity()});
+renderCity();
+
+/* ===== Алем ===== */
+const talk=[
+['Привет! Ты правда из 2050 года?','Сәлем! Да, я Алем, помощник учителя в одной из школ Казахстана 2050 года. Прилетел посмотреть, с чего всё начиналось.'],
+['Как выглядит школа будущего?','Уроки проходят и в классе, и в парке, и в виртуальных экспедициях: сегодня можно «погулять» по древнему Отрару, а завтра — по поверхности Марса. Но главный в классе — всё равно живой учитель.'],
+['Какие профессии самые популярные?','Инженеры чистой энергии, агро-инженеры, специалисты по ИИ, врачи и учителя. А ещё «цифровые хранители» — они переводят в 3D древние петроглифы и юрты.'],
+['А казахский язык и традиции сохранились?','Конечно! Дети говорят на трёх языках, а наурыз, домбра и гостеприимство никуда не делись. Технологии меняются, а корни остаются.'],
+['Что нам сделать уже сейчас?','Учитесь с интересом, читайте, берегите природу и друг друга. Все, кого я знаю в 2050-м, начинали с простых добрых дел в школе — такой же, как ваша.'],
+['Спасибо, Алем!','Рахмет и вам! До встречи в будущем — вы его уже строите.']];
+let ti=0;const chat=$('#chat');
+function say(t,who){const d=document.createElement('div');d.className='b '+who;d.textContent=t;chat.appendChild(d)}
+say('Сәлем, ребята! Я Алем. Спрашивайте — расскажу, как живёт Казахстан в 2050 году.','ai');
+function renderQB(){$('#qbtns').innerHTML=ti<talk.length?`<button id="ask">${talk[ti][0]}</button>`:`<button id="ask" data-r="1">Начать интервью заново</button>`}
+$('#qbtns').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+if(b.dataset.r){ti=0;chat.innerHTML='';say('Сәлем ещё раз! Спрашивайте.','ai');renderQB();return}
+const [q,a]=talk[ti++];say(q,'me');$('#qbtns').innerHTML='';setTimeout(()=>{say(a,'ai');renderQB()},700)});
+renderQB();
+
+/* ===== Дерево желаний ===== */
+const TK='kz2050-tree';
+let wishes=['Чтобы в каждом городе было много парков','Мира и дружбы всем народам','Чтобы Арал снова стал морем','Чтобы наши ракеты полетели на Луну','Лучшие школы в мире'];
+try{const s=JSON.parse(localStorage.getItem(TK));if(Array.isArray(s))wishes=s}catch(e){}
+const lc=['#3fa35a','#5fbf6a','#fec50c','#00afca','#e8483b','#2e8b57'];
+function spot(i){const a=i*2.399,r=Math.sqrt((i%40)+1)/Math.sqrt(41)*150;return [250+Math.cos(a)*r*1.25,165+Math.sin(a)*r*.85]}
+function renderTree(){
+let s=`<ellipse cx="250" cy="420" rx="200" ry="16" fill="#d9b968"/><path d="M232 420 C236 340 230 300 244 240 L256 240 C270 300 264 340 268 420z" fill="#7a5230"/>
+<path d="M248 300 C220 270 190 260 160 250M252 280 C290 250 320 240 350 236M250 250 C240 210 220 190 200 170M250 250 C270 210 290 190 320 160" stroke="#7a5230" stroke-width="10" fill="none" stroke-linecap="round"/>
+<ellipse cx="250" cy="165" rx="215" ry="150" fill="#3fa35a" opacity=".22"/>`;
+s+=wishes.map((w,i)=>{const [x,y]=spot(i);return `<g class="leaf" data-i="${i}" tabindex="0" role="button" aria-label="Желание ${i+1}"><path d="M${x} ${y-18} C${x+16} ${y-10} ${x+14} ${y+10} ${x} ${y+18} C${x-14} ${y+10} ${x-16} ${y-10} ${x} ${y-18}z" fill="${lc[i%lc.length]}" stroke="#fff" stroke-width="2"/><line x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}" stroke="#fff" stroke-width="1.5" opacity=".7"/></g>`}).join('');
+s+=`<text x="250" y="436" text-anchor="middle" font-size="14" fill="currentColor">Листков на дереве: ${wishes.length}</text>`;
+$('#tsvg').innerHTML=s}
+function showWish(i){$('#wishout').textContent='«'+wishes[i]+'»'}
+$('#tsvg').addEventListener('click',e=>{const g=e.target.closest('.leaf');if(g)showWish(+g.dataset.i)});
+$('#tsvg').addEventListener('keydown',e=>{const g=e.target.closest('.leaf');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();showWish(+g.dataset.i)}});
+$('#tform').addEventListener('submit',e=>{e.preventDefault();const v=$('#twish').value.trim();if(!v)return;wishes.push(v);try{localStorage.setItem(TK,JSON.stringify(wishes))}catch(x){}renderTree();showWish(wishes.length-1);e.target.reset()});
+renderTree();
+
+/* ===== Клятва ===== */
+const vows=['Учиться с интересом и не бояться трудных задач','Беречь природу: не мусорить и экономить воду','Уважать людей любой национальности и возраста','Знать и любить историю и язык своей страны','Помогать тем, кому нужна помощь','Мечтать смело и делать шаги к мечте каждый день'];
+$('#pl').innerHTML=vows.map((v,i)=>`<label><input type="checkbox" id="v${i}">${v}</label>`).join('');
+$('#rays').innerHTML=Array.from({length:16},(_,i)=>`<line x1="50" y1="12" x2="50" y2="4" stroke="#fec50c" stroke-width="4" stroke-linecap="round" transform="rotate(${i*22.5} 50 50)"/>`).join('');
+function renderCert(){const all=[...document.querySelectorAll('#pl input')],n=all.filter(x=>x.checked).length;
+$('#cname2').textContent=$('#pname').value.trim()||'…';
+const on=n===vows.length;$('#cert').classList.toggle('on',on);
+$('#cstat').textContent=on?'Клятва принята! Казахстан гордится тобой.':`Отмечено обещаний: ${n} из ${vows.length}`}
+$('#pl').addEventListener('change',renderCert);$('#pname').addEventListener('input',renderCert);renderCert();
+
+/* ===== Появление ===== */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)x.target.classList.add('in')}),{threshold:.12});
+document.querySelectorAll('.fade').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
+С наступлением нового года проверьте настройки конфиденциальности в Claude. Вы можете изменить их в любое время. Проверить настройки
+
+
+C:/Users/user/AppData/Local/Claude-Data/claude_pzs8sxrjxfjjc/scratch-workspaces/bece8c3b-597f-40ff-b534-bfb20587b6fa/5f60d214-77b2-42f6-8c83-8196280c621f/scratch-2026-12-13-5b8c6e/index.html
